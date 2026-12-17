@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Follow Up Pelanggan - IDKO ECO JAYA ENERGI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="12" fill="#e2e8f0"/>
+            <path d="M32 10L38 26L54 26L41 36L46 52L32 42L18 52L23 36L10 26L26 26L32 10Z" fill="#0f2b66"/>
+            <path d="M36 14L26 36H34L28 54L46 28H36L42 14H36Z" fill="#2563eb"/>
+          </svg>
+          <span class="brand-text">STARLITE</span>
+        </div>
+        <div class="brand-subtitle">Laporan Follow Up Pelanggan</div>
+      </div>
+
+      <div class="mitra-card">
+        <div class="mitra-label">MITRA</div>
+        <div class="mitra-name">IDKO ECO JAYA ENERGI</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item" data-view="summary">
+          <span class="nav-icon">⊞</span>
+          <span>Dashboard Summary</span>
+        </button>
+
+        <div class="nav-section-title">FOLLOW UP PELANGGAN</div>
+
+        <button class="nav-item active" data-view="suspend">
+          <span class="dot dot-orange"></span>
+          <span>Follow up Suspend</span>
+          <span class="badge" id="badge-suspend">0</span>
+        </button>
+        <button class="nav-item" data-view="rtd">
+          <span class="dot dot-purple"></span>
+          <span>Follow up Ready to Dismantle</span>
+          <span class="badge" id="badge-rtd">0</span>
+        </button>
+        <button class="nav-item" data-view="dismantled">
+          <span class="dot dot-red"></span>
+          <span>Follow up Dismantled</span>
+          <span class="badge" id="badge-dismantled">0</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-view="hasil">
+          <span class="nav-icon">☰</span>
+          <span>Hasil Follow Up</span>
+        </button>
+        <button class="nav-item" data-view="all">
+          <span class="nav-icon">📊</span>
+          <span>Semua Data Pelanggan</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+          <div>
+            <h1 id="pageTitle">Follow up Suspend</h1>
+            <p class="subtitle" id="pageSubtitle">Semua Stasiun</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn notif-btn" title="Notifikasi">
+            🔔 <span class="notif-count" id="notifCount">0</span>
+          </button>
+          <button class="btn-outline" id="btnReload">Muat ulang</button>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">DI STASIUN INI</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">SUDAH DILAPORKAN</div>
+          <div class="kpi-value" id="kpiDone">0</div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-label">BELUM DILAPORKAN</div>
+          <div class="kpi-value" id="kpiPending">0</div>
+        </div>
+      </section>
+
+      <!-- Filter & Action Toolbar -->
+      <section class="toolbar">
+        <div class="toolbar-filters">
+          <select id="stationFilter" class="select-input">
+            <option value="ALL">Semua Stasiun</option>
+          </select>
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari nama, kode pelanggan, atau nomor HP..." />
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn-excel" id="btnDownloadExcel">↓ Download Excel stasiun</button>
+        </div>
+      </section>
+
+      <!-- Customer List -->
+      <section class="list-container" id="customerList">
+        <!-- Rendered by app.js -->
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Laporan Follow Up (Desktop & Mobile Responsive) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalCustomerName">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow">Laporan follow up</div>
+          <h2 id="modalCustomerName">Nama Pelanggan</h2>
+        </div>
+        <button class="btn-close-modal" id="btnCloseModal">Tutup ✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Customer Detail Card -->
+        <div class="detail-box">
+          <div class="detail-grid">
+            <div>
+              <div class="detail-label">KODE PELANGGAN</div>
+              <div class="detail-value" id="modalKode">-</div>
+            </div>
+            <div>
+              <div class="detail-label">NOMOR HP</div>
+              <a class="detail-value detail-phone" id="modalHp" href="#" target="_blank" rel="noopener">-</a>
+            </div>
+            <div>
+              <div class="detail-label">STASIUN</div>
+              <div class="detail-value" id="modalStasiun">-</div>
+            </div>
+            <div>
+              <div class="detail-label">STATUS PELANGGAN</div>
+              <div><span class="status-pill-orange" id="modalStatusPel">SUSPEND</span></div>
+            </div>
+            <div>
+              <div class="detail-label">TANGGAL ISOLIR</div>
+              <div class="detail-value" id="modalTglIsolir">-</div>
+            </div>
+            <div>
+              <div class="detail-label">PETUGAS</div>
+              <div class="detail-value" id="modalPetugas">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow up Banner -->
+        <div class="followup-banner" id="modalFuBanner">Follow up ke-1</div>
+
+        <!-- Form Isi Laporan -->
+        <form id="followUpForm">
+          <h3 class="form-section-title">Isi laporan follow up</h3>
+
+          <div class="form-label">Foto</div>
+          <div class="photo-grid">
+            <!-- Screenshot Chat -->
+            <label class="photo-box" id="boxChat">
+              <input type="file" id="inputChat" accept="image/*" hidden />
+              <span class="photo-badge wajib">Wajib</span>
+              <div class="photo-title">Screenshot chat</div>
+              <div class="photo-desc">hasil follow up ke pelanggan</div>
+              <img id="previewChat" class="photo-preview" alt="Preview Chat" />
+            </label>
+
+            <!-- Selfie Petugas -->
+            <label class="photo-box" id="boxSelfie">
+              <input type="file" id="inputSelfie" accept="image/*" capture="user" hidden />
+              <span class="photo-badge opsional">Opsional</span>
+              <div class="camera-icon">📷</div>
+              <div class="photo-title">Selfie petugas</div>
+              <div class="photo-desc">buka kamera depan</div>
+              <img id="previewSelfie" class="photo-preview" alt="Preview Selfie" />
+            </label>
+
+            <!-- Foto Rumah -->
+            <label class="photo-box" id="boxRumah">
+              <input type="file" id="inputRumah" accept="image/*" capture="environment" hidden />
+              <span class="photo-badge opsional">Opsional</span>
+              <div class="camera-icon">📷</div>
+              <div class="photo-title">Foto rumah</div>
+              <div class="photo-desc">buka kamera belakang</div>
+              <img id="previewRumah" class="photo-preview" alt="Preview Rumah" />
+            </label>
+          </div>
+          <p class="photo-hint">
+            Selfie dan foto rumah diambil langsung dari kamera. Tanggal, jam, dan koordinat lokasi tercetak otomatis pada foto.
+          </p>
+
+          <div class="form-group">
+            <label for="statusHasil" class="form-label">Status hasil follow up <span class="req">*</span></label>
+            <select id="statusHasil" class="form-control" required>
+              <option value="">Pilih status...</option>
+              <option value="Lanjut">Lanjut (Janji Bayar / Aktif Kembali)</option>
+              <option value="Tidak Lanjut">Tidak Lanjut (Berhenti Berlangganan)</option>
+              <option value="No Respon">No Respon</option>
+              <option value="Dismantle">Dismantle / Ready to Dismantle</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="remarkHasil" class="form-label">Remark hasil follow up <span class="req">*</span></label>
+            <textarea id="remarkHasil" class="form-control" rows="4" placeholder="Ceritakan hasil follow up, misalnya waktu dihubungi dan tanggapan pelanggan" required></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-cancel" id="btnCancelModal">Batal</button>
+            <button type="submit" class="btn-submit">Kirim laporan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
